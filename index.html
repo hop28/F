@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إلى سيدة قلبي فطومتي ❤️</title>
+
+    <!-- استدعاء خطوط عربية فاخرة -->
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --rose: #ff1e56;
+            --rose-glow: rgba(255, 30, 86, 0.6);
+            --gold: #f9d423;
+            --gold-glow: rgba(249, 212, 35, 0.6);
+            --dark-bg: #0a0005;
+            --glass-bg: rgba(20, 5, 12, 0.45);
+            --glass-border: rgba(255, 42, 95, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at 50% 50%, #2b0015 0%, #0a0005 100%);
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            perspective: 1000px;
+        }
+
+        /* الكانفاس الخاص بالقلوب والنجوم */
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* =========================================
+           شاشة البداية والظرف ثلاثي الأبعاد
+           ========================================= */
+        .intro-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            transition: all 2s cubic-bezier(0.64, 0.04, 0.35, 1);
+            background: rgba(10, 0, 5, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+            animation: float-envelope 3s infinite ease-in-out;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes float-envelope {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: #b81d45; 
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 0 40px rgba(0,0,0,0.2);
+            transform-style: preserve-3d;
+        }
+
+        .envelope::before, .envelope::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 0;
+            z-index: 3;
+        }
+
+        .envelope-sides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #a3173a;
+            border-right: 150px solid #a3173a;
+            border-top: 100px solid transparent;
+            border-bottom: 100px solid #941131;
+            border-radius: 8px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #d42252;
+            transform-origin: top;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 110px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #f9d423, #b89225);
+            border-radius: 50%;
+            z-index: 6;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 2px 5px rgba(255,255,255,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            transition: all 0.5s ease;
+        }
+
+        .wax-seal i { color: #800020; font-size: 22px;}
+
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: #fff8eb;
+            border-radius: 6px;
+            z-index: 2;
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.8em;
+            color: var(--rose);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 2px solid #f2e3c6;
+            overflow: hidden;
+        }
+        
+        .letter::after {
+            content: "إلى فطومتي ❤️";
+            position: absolute;
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.5);
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-130px);
+            z-index: 4;
+        }
+
+        .hint-text {
+            margin-top: 60px;
+            font-size: 1.2em;
+            color: var(--gold);
+            letter-spacing: 2px;
+            animation: pulse-text 1.5s infinite alternate;
+            font-weight: bold;
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        @keyframes pulse-text {
+            0% { opacity: 0.5; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1.02); }
+        }
+
+        .zoom-out-effect {
+            transform: scale(5) translateY(100px);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* =========================================
+           شاشة الرسائل الزجاجية
+           ========================================= */
+        .main-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 2s ease 1s; 
+        }
+
+        .main-content.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .glass-panel {
+            width: 90%;
+            max-width: 600px;
+            height: 70vh;
+            max-height: 700px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(255, 30, 86, 0.1);
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: "";
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0%, rgba(255, 30, 86, 0.1) 25%, transparent 50%);
+            animation: rotate-gradient 10s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes rotate-gradient {
+            100% { transform: rotate(360deg); }
+        }
+
+        .message-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .msg-slide {
+            position: absolute;
+            width: 100%;
+            max-height: 100%;
+            overflow-y: auto;
+            padding: 10px 5px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .msg-slide::-webkit-scrollbar { width: 4px; }
+        .msg-slide::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 4px; }
+
+        .msg-slide.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .msg-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2.2em;
+            color: var(--gold);
+            text-shadow: 0 0 15px var(--gold-glow);
+            line-height: 1.4;
+        }
+
+        .msg-body {
+            font-size: 1.4em;
+            line-height: 1.8;
+            color: #fff;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            font-weight: 500;
+        }
+
+        .highlight {
+            color: var(--rose);
+            font-weight: 900;
+            text-shadow: 0 0 10px var(--rose-glow);
+        }
+
+        .highlight-gold {
+            color: #ffea8c;
+            font-weight: bold;
+        }
+
+        .mega-text {
+            font-size: 2.5em;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--rose), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255,30,86,0.4));
+            margin: 10px 0;
+        }
+
+        .final-kiss {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 3em;
+            color: var(--rose);
+            text-shadow: 0 0 20px var(--rose), 0 0 40px var(--gold);
+            animation: heartbeat 1s infinite alternate;
+            margin-top: 20px;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        @media (max-width: 480px) {
+            .glass-panel { width: 95%; height: 75vh; padding: 30px 15px; }
+            .msg-title { font-size: 1.8em; }
+            .msg-body { font-size: 1.15em; line-height: 1.6; }
+            .mega-text { font-size: 1.8em !important; }
+            .final-kiss { font-size: 2.2em; }
+        }
+
+        .controls {
+            position: absolute;
+            bottom: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            z-index: 20;
+            opacity: 0;
+            transition: opacity 1s ease 1.5s, bottom 1s ease 1.5s;
+        }
+
+        .main-content.show .controls {
+            opacity: 1;
+            bottom: 30px; 
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--rose), #c0133c);
+            border: none;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px var(--rose-glow);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+            animation: float-btn 3s infinite ease-in-out;
+        }
+
+        @keyframes float-btn {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); box-shadow: 0 15px 35px var(--rose-glow); }
+        }
+
+        .btn-next:active {
+            transform: scale(0.9);
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            z-index: 2;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transition: all 0.5s ease;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            width: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            color: var(--gold);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 2s ease;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .music-player.playing i {
+            animation: spin-record 3s linear infinite;
+        }
+
+        @keyframes spin-record {
+            100% { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- رابط الأغنية المباشر من Dropbox -->
+    <!-- تمت إضافة #t=50 كوسيلة إضافية لدعم المتصفحات -->
+    <audio id="bg-music" loop preload="auto" src="https://www.dropbox.com/scl/fi/h3drb7eip3uwrg5fxrngq/HYXaIP69s-M.mp3?rlkey=cdutnopd8lwcovf6ngi3aa3e6&st=xyfu1alh&dl=1#t=50"></audio>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="music-player" id="music-toggle">
+        <i class="fa-solid fa-music"></i>
+    </div>
+
+    <div class="intro-screen" id="intro-screen">
+        <div class="envelope-wrapper" id="envelope">
+            <div class="envelope">
+                <div class="envelope-sides"></div>
+                <div class="letter"></div>
+                <div class="envelope-flap"></div>
+                <div class="wax-seal"><i class="fa-solid fa-heart"></i></div>
+            </div>
+        </div>
+        <div class="hint-text" id="hint-text">اضغطي على الختم لفتح الرسالة</div>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <div class="glass-panel">
+            <div class="message-container" id="message-container">
+            </div>
+            <div class="progress-dots" id="dots-container"></div>
+        </div>
+        
+        <div class="controls" id="controls">
+            <button class="btn-next" id="btn-next" onclick="nextSlide()">
+                <i class="fa-solid fa-arrow-left"></i> 
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            `
+            <div class="msg-title">حبيبة روحي كبرت سنة 🎂</div>
+            <div class="msg-body">فطومتي حبيبتي.. بنيتي الحلوة<br><br>انتي احلى شي صار بحياتي.<br>كل عام وانتي بخير وصحة إن شاء الله وسلامة وتوفيق، ومن نجاح لنجاح.</div>
+            `,
+            `
+            <div class="mega-text" style="font-size: 2em">احبججججججججججج</div>
+            <div class="mega-text" style="font-size: 1.6em; opacity: 0.8">احبججججججججججج</div>
+            <div class="msg-title" style="margin-top: 20px;">يا احلى وارقى كائن 🌸</div>
+            `,
+            `
+            <div class="msg-body">كل عام وأنتي روحي..<br>كل عام وأنتي النفس اللي أتنفسه.<br><br><span class="highlight">الكلمات كلها توگف گدام عيونج</span><br>لأن شگد ما أكتب وشگد ما أحچي، مستحيل أوصف نقطة بحر من حبي الج.<br><br><span class="highlight-gold">أنتي النعمة اللي أحمد الله عليها.</span></div>
+            `,
+            `
+            <div class="msg-body">أريدج تعرفين إنو أني أحب <span class="highlight">كل تفصيل بيج</span>..<br><br>أحب ضحكتج، أحب عصبيتج، احب هدؤج،<br>احب وجهج، احب عيونج، روحج، وحنيتج..<br><br><span class="msg-title">كلشي بيج احبه.</span></div>
+            `,
+            `
+            <div class="msg-title" style="font-size: 2.2em;">احبج هواي مو نفسج! 😉</div>
+            <div class="msg-body" style="margin-top:20px;">حتى سوالفج البسيطة أحبها.</div>
+            `,
+            `
+            <div class="msg-body">أريد أوعدج وعد..<br>انو وياج بالحلوة والمرة.<br>ابقه لازم إيدج لو شنو ما يصير.<br><br><span class="highlight-gold" style="font-size: 1.3em; display:block; margin-top:15px;">نبني أحلامنا سوه.. نكبر سوه 💍</span></div>
+            `,
+            `
+            <div class="msg-body">وأشيب وأنه بعدني أكول:<br><br><span class="msg-title">"هاي فطيمة بت غالب روحي"</span><br><br>الدنيا بدونج مو حلوه..<br>بس وياج تصير جنة. ✨</div>
+            `,
+            `
+            <div class="mega-text" style="font-size: 1.8em;">كل عام وانتي گلبي ❤️</div>
+            <div class="mega-text" style="font-size: 1.8em;">كل عام وانتي فرحتي 😊</div>
+            <div class="mega-text" style="font-size: 1.6em; color: var(--gold); -webkit-text-fill-color: var(--gold);">كل عام وانتي أجمل شي صار بحياتي</div>
+            `,
+            `
+            <div class="msg-body">ما أريد أطول عليج أكثر رغم إنو الحچي بگلبي ما يخلص لو أكتب مجلدات.. بس أريد اگلج:</div>
+            <div class="msg-title" style="margin-top:20px;">كل عام وأنتي سيدة گلبي 👑<br>كل عام وأنتي أجمل أقداري<br>كل عام وأنتي حبيبتي الأبدية</div>
+            `,
+            `
+            <div class="msg-body">عسى أيامج كلها أعياد وفرح..<br>وعسى عيونج الحلوة ما تشوف غير الفرح.</div>
+            <div class="final-kiss">احبج يبعد روحي 💋</div>
+            `
+        ];
+
+        let currentSlide = 0;
+        const msgContainer = document.getElementById('message-container');
+        const dotsContainer = document.getElementById('dots-container');
+        const audio = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+
+        messages.forEach((msg, index) => {
+            let slide = document.createElement('div');
+            slide.className = 'msg-slide';
+            slide.id = 'slide-' + index;
+            slide.innerHTML = msg;
+            msgContainer.appendChild(slide);
+
+            let dot = document.createElement('div');
+            dot.className = 'dot';
+            dot.id = 'dot-' + index;
+            dotsContainer.appendChild(dot);
+        });
+
+        const envelope = document.getElementById('envelope');
+        const introScreen = document.getElementById('intro-screen');
+        const mainContent = document.getElementById('main-content');
+        let isOpened = false;
+
+        function forcePlayAudio() {
+            audio.volume = 1.0;
+            // تعيين وقت البداية إلى 50 ثانية قبل التشغيل
+            audio.currentTime = 50; 
+            
+            let playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    musicToggle.classList.add('playing');
+                    musicToggle.style.opacity = 1;
+                }).catch(error => {
+                    console.log("لم يتم تشغيل الصوت تلقائياً بسبب سياسات المتصفح:", error);
+                    musicToggle.style.opacity = 1;
+                });
+            }
+        }
+
+        envelope.addEventListener('click', () => {
+            if (isOpened) return;
+            isOpened = true;
+
+            forcePlayAudio();
+
+            document.getElementById('hint-text').style.opacity = 0;
+            envelope.classList.add('open');
+
+            setTimeout(() => {
+                introScreen.classList.add('zoom-out-effect');
+                mainContent.classList.add('show');
+                showSlide(0);
+                setTimeout(() => introScreen.style.display = 'none', 2000);
+            }, 1800);
+        });
+
+        // تشغيل الصوت في حالة تفاعل إضافي (للهواتف)
+        document.body.addEventListener('touchstart', () => {
+            if (isOpened && audio.paused) {
+                forcePlayAudio();
+            }
+        }, { once: true });
+
+        // إعادة تشغيل الأغنية من الثانية 50 عندما تنتهي (بما أن خاصية loop قد تعيدها للبداية)
+        audio.addEventListener('ended', function() {
+            this.currentTime = 50;
+            this.play();
+        }, false);
+
+        function showSlide(index) {
+            document.querySelectorAll('.msg-slide').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.dot').forEach(el => el.classList.remove('active'));
+
+            const slide = document.getElementById('slide-' + index);
+            const dot = document.getElementById('dot-' + index);
+            if(slide) slide.classList.add('active');
+            if(dot) dot.classList.add('active');
+
+            const btnNext = document.getElementById('btn-next');
+            if (index === messages.length - 1) {
+                btnNext.innerHTML = '<i class="fa-solid fa-heart"></i>';
+                btnNext.onclick = createMassiveExplosion; 
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < messages.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+                createSmallExplosion();
+            }
+        }
+
+        musicToggle.addEventListener('click', () => {
+            if (audio.paused) {
+                // إذا كان الوقت 0، نرجعه للثانية 50
+                if (audio.currentTime === 0) {
+                     audio.currentTime = 50;
+                }
+                audio.play();
+                musicToggle.classList.add('playing');
+                musicToggle.innerHTML = '<i class="fa-solid fa-music"></i>';
+            } else {
+                audio.pause();
+                musicToggle.classList.remove('playing');
+                musicToggle.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+            }
+        });
+
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * height; 
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 100;
+                this.size = Math.random() * 3 + 1;
+                this.speedY = Math.random() * 1 + 0.3;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.isHeart = Math.random() > 0.7; 
+                this.color = Math.random() > 0.5 ? '#ff1e56' : '#f9d423';
+                this.angle = Math.random() * 360;
+                this.spin = (Math.random() - 0.5) * 2;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                this.angle += this.spin;
+                this.x += Math.sin(this.y * 0.01) * 0.5;
+
+                if (this.y < -50) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+
+                if (this.isHeart) {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    let s = this.size * 3;
+                    ctx.moveTo(0, s/4);
+                    ctx.bezierCurveTo(0, 0, -s/2, 0, -s/2, s/4);
+                    ctx.bezierCurveTo(-s/2, s/2, 0, s*0.8, 0, s);
+                    ctx.bezierCurveTo(0, s*0.8, s/2, s/2, s/2, s/4);
+                    ctx.bezierCurveTo(s/2, 0, 0, 0, 0, s/4);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = this.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = this.color;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 70; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        function createSmallExplosion() {
+            const colors = ['#ff1e56', '#f9d423', '#fff'];
+            for(let i=0; i<8; i++) {
+                spawnFloatingHeart(colors[Math.floor(Math.random()*colors.length)], window.innerWidth/2, window.innerHeight - 100);
+            }
+        }
+
+        function createMassiveExplosion() {
+            document.getElementById('btn-next').style.transform = 'scale(0)';
+            const colors = ['#ff1e56', '#f9d423', '#ff8a9e', '#fff'];
+            for(let i=0; i<100; i++) {
+                setTimeout(() => {
+                    spawnFloatingHeart(
+                        colors[Math.floor(Math.random()*colors.length)], 
+                        window.innerWidth/2 + (Math.random()*200 - 100), 
+                        window.innerHeight/2 + (Math.random()*200 - 100),
+                        true
+                    );
+                }, i * 20); 
+            }
+        }
+
+        function spawnFloatingHeart(color, x, y, isMassive = false) {
+            const heart = document.createElement('i');
+            heart.className = Math.random() > 0.3 ? 'fa-solid fa-heart' : 'fa-solid fa-star';
+            heart.style.position = 'absolute';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.color = color;
+            heart.style.zIndex = 1000;
+            heart.style.pointerEvents = 'none';
+            
+            const size = isMassive ? Math.random() * 40 + 15 : Math.random() * 20 + 10;
+            heart.style.fontSize = size + 'px';
+            heart.style.filter = `drop-shadow(0 0 10px ${color})`;
+            
+            document.body.appendChild(heart);
+
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = isMassive ? Math.random() * 300 + 100 : Math.random() * 100 + 50;
+            const tx = Math.cos(angle) * velocity;
+            const ty = Math.sin(angle) * velocity - 150; 
+
+            const animation = heart.animate([
+                { transform: `translate(-50%, -50%) scale(0) rotate(0deg)`, opacity: 1 },
+                { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.5) rotate(${Math.random()*180}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 1500 + 1000,
+                easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+            });
+
+            animation.onfinish = () => heart.remove();
+        }
+    </script>
+</body>
+</html>
+
+
